@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Alert Report - FraudGuard AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="report-page">
+    <div class="report-container">
+        <header class="report-header">
+            <a href="/" class="back-link">&#x2190; Analyze Another Transaction</a>
+            <div class="logo">&#x1F6E1;&#xFE0F; FraudGuard AI</div>
+        </header>
+        <div class="report-layout">
+            <aside class="report-sidebar">
+                <div class="toc-title">Contents</div>
+                <nav>
+                    <ul id="toc-list" class="toc-list"></ul>
+                </nav>
+            </aside>
+            <main class="report-main">
+                <article id="report-content" class="report-content">
+                    <div class="loading-report">Loading fraud alert report...</div>
+                </article>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reportData = localStorage.getItem('currentReport');
+            if (!reportData) {
+                window.location.href = '/';
+                return;
+            }
+            const contentContainer = document.getElementById('report-content');
+            const tocList = document.getElementById('toc-list');
+
+            contentContainer.innerHTML = marked.parse(reportData);
+
+            const headings = contentContainer.querySelectorAll('h2');
+            if (headings.length === 0) {
+                document.querySelector('.report-sidebar').style.display = 'none';
+            } else {
+                headings.forEach((heading, index) => {
+                    const id = 'section-' + index;
+                    heading.id = id;
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = '#' + id;
+                    a.textContent = heading.textContent;
+                    a.classList.add('toc-link');
+                    a.addEventListener('click', () => {
+                        document.querySelectorAll('.toc-link').forEach(l => l.classList.remove('active'));
+                        a.classList.add('active');
+                    });
+                    li.appendChild(a);
+                    tocList.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

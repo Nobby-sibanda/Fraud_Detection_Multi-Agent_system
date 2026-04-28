@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection AI - Multi-Agent System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing-page">
+    <div class="container">
+        <header>
+            <div class="logo">&#x1F6E1;&#xFE0F; FraudGuard AI</div>
+        </header>
+        <main class="hero-section">
+            <h1>Detect fraud in seconds.</h1>
+            <p class="subtitle">Describe a transaction and our team of AI agents will analyze signals, score risk, and generate a complete fraud alert report.</p>
+
+            <form id="analyze-form" class="hero-form">
+                <textarea
+                    id="transaction-input"
+                    placeholder="Describe the transaction, e.g. Account ACC-4821, card ending 9923, $4,200 charge at merchant MERCH_002 in RU, home country US."
+                    rows="3"
+                    required
+                ></textarea>
+                <button type="submit" id="analyze-button">
+                    <span>Analyze Transaction</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </form>
+
+            <div class="example-transactions">
+                <p class="example-label">Try an example:</p>
+                <div class="example-chips">
+                    <button class="chip" onclick="fillExample('Account ACC-1123, card ending 4521, $85 purchase at MERCH_001 in US, home country US.')">Low-risk domestic</button>
+                    <button class="chip" onclick="fillExample('Account ACC-9987, card ending 0012, $3,900 at MERCH_002 in NG, account home country UK. Third transaction in 2 hours.')">High-risk international</button>
+                    <button class="chip" onclick="fillExample('Account ACC-3344, card ending 7788, $12,500 crypto purchase at MERCH_003 in RU. Account normally spends under $200.')">Critical spend anomaly</button>
+                </div>
+            </div>
+
+            <div id="progress-container" class="progress-container hidden">
+                <div class="agent-status">
+                    <div class="spinner"></div>
+                    <div id="status-text" class="status-text">Initializing fraud detection pipeline...</div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step" id="step-analyzer">
+                        <div class="step-icon">&#x1F50D;</div>
+                        <div class="step-label">Analyzing</div>
+                    </div>
+                    <div class="step" id="step-scorer">
+                        <div class="step-icon">&#x26A0;&#xFE0F;</div>
+                        <div class="step-label">Scoring Risk</div>
+                    </div>
+                    <div class="step" id="step-alert">
+                        <div class="step-icon">&#x1F4CB;</div>
+                        <div class="step-label">Generating Alert</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
